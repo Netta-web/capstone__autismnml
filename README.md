@@ -26,16 +26,8 @@ Models are compared across accuracy, F1-macro, and F1-weighted scores on held-ou
 ## Repository Structure
 
 ```
-├── data/                   # Dataset directory (not included)
-│   ├── train/
-│   ├── val/
-│   └── test/
-├── notebooks/              # Jupyter notebooks for exploration and analysis
-├── src/
-│   
-│   ├── capstone_cnnmodels.ipynb  # LR, SVM, Random Forest training & evaluation
-│   └── capstone_classicmodels.ipynb       # ResNet50, EfficientNetB0, MobileNetV2 fine-tuning
-├
+├── capstone_classicmodels.ipynb  # Traditional ML models (Logistic Regression, SVM, Random Forest) with HOG features
+├── capstone_cnnmodels.ipynb      # Deep Learning models (ResNet50, EfficientNetB0, MobileNetV2) with transfer learning
 └── README.md
 ```
 
@@ -50,11 +42,13 @@ Models are compared across accuracy, F1-macro, and F1-weighted scores on held-ou
 
 ### Install Python dependencies
 
+Install the required libraries using pip:
+
 ```bash
-pip install -r requirements.txt
+pip install torch torchvision scikit-learn opencv-python scikit-image matplotlib seaborn numpy pandas tensorflow
 ```
 
-Key libraries: `torch`, `torchvision`, `scikit-learn`, `opencv-python`, `scikit-image`, `matplotlib`, `seaborn`, `numpy`, `pandas`
+Key libraries: `torch`, `torchvision`, `scikit-learn`, `opencv-python`, `scikit-image`, `matplotlib`, `seaborn`, `numpy`, `pandas`, `tensorflow`
 
 ### Install Node.js dependencies *(optional — thesis doc only)*
 
@@ -78,19 +72,19 @@ To replicate the study:
 ## Running the Models
 
 **Traditional models (HOG + classifiers):**
-```bash
-python src/capstone_classicmodels.ipynb
-```
+Open and run `capstone_classicmodels.ipynb` in Jupyter Notebook or JupyterLab.
 
 **CNN models (transfer learning):**
+Open and run `capstone_cnnmodels.ipynb` in Jupyter Notebook or JupyterLab.
+
+To run programmatically, you can convert the notebooks to Python scripts using:
+
 ```bash
-python src/capstone_cnnmodels.ipynb
+jupyter nbconvert --to script capstone_classicmodels.ipynb
+jupyter nbconvert --to script capstone_cnnmodels.ipynb
 ```
 
-**Evaluate all models:**
-```bash
-python src/evaluate.py
-```
+Then execute the generated .py files.
 ---
 
 ## Key Results
